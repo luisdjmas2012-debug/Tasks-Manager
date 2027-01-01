@@ -1,0 +1,158 @@
+/* Forgotten password page: asks for the email */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    color-scheme: dark;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background-color: var(--main);
+    color: var(--main_text);
+    font-family: "Roboto", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* ---------- Window ---------- */
+
+.forgotten-container {
+    width: 100%;
+    max-width: 26rem;
+    padding: 2rem;
+    background-color: var(--window);
+    border: 1px solid var(--borders);
+    border-radius: 12px;
+}
+
+/* ---------- Title ---------- */
+
+h1 {
+    margin-bottom: 2rem;
+    font-family: "MetalMania", serif;
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+}
+
+/* ---------- Email ---------- */
+
+#email {
+    width: 100%;
+    height: 3rem;
+    padding: 0 1rem;
+    background-color: var(--inputs);
+    border: 1px solid var(--borders);
+    border-radius: 8px;
+    color: var(--main_text);
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#email::placeholder {
+    color: var(--placeholder);
+    opacity: 1;
+}
+
+#email:hover {
+    border-color: var(--borders_hover);
+}
+
+#email:focus {
+    outline: none;
+    border-color: var(--buttons);
+    box-shadow: 0 0 0 3px var(--focus_ring);
+}
+
+/* ---------- Send code button ---------- */
+
+#send {
+    width: 100%;
+    height: 3rem;
+    margin-top: 1.25rem;
+    background-color: var(--buttons);
+    border: none;
+    border-radius: 8px;
+    color: var(--buttons_text);
+    font: inherit;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#send:hover {
+    background-color: var(--buttons_hover);
+}
+
+#send:active {
+    background-color: var(--buttons_active);
+}
+
+/* While waiting for the server */
+#send:disabled {
+    background-color: var(--buttons_active);
+    cursor: wait;
+}
+
+#send:disabled::before {
+    content: "";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-right: 0.6em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    vertical-align: -0.15em;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#send:focus-visible {
+    outline: 2px solid var(--buttons);
+    outline-offset: 2px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 480px) {
+    body {
+        padding: 1rem;
+    }
+
+    .forgotten-container {
+        padding: 1.5rem 1.25rem;
+    }
+
+    h1 {
+        margin-bottom: 1.5rem;
+        font-size: 1.9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+
+    #send:disabled::before {
+        animation: none;
+    }
+}

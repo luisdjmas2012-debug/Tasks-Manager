@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tasks Manager</title>
+        <link rel="stylesheet" href="../css/register_stylesheet.css">
+        <link rel="stylesheet" href="../css/colors.css">
+        <link rel="stylesheet" href="../css/fonts.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    </head>
+
+    <body>
+
+        <div class="register-window">
+            
+            <div class="login-register-buttons">
+                <a href="../index.html">Log In</a>
+                <a id="actual-page" href="register.html">Register</a>
+            </div>
+
+            <h1>Welcome, Please Create An Account!</h1>
+
+            <form id="register-form">
+                <div class="email-input">
+                    <label for="email-entry">Email</label>
+                    <input id="email-entry" type="text" placeholder="your_email@example.com">
+                </div>
+
+                <div class="password-input">
+                    <label for="password-entry">Password</label>
+                    <div class="password-readable">
+                        <input id="password-entry" type="password" placeholder="YourPassword">
+                        <input type="checkbox" id="show" tabindex="-1">
+                        <label for="show"><i id="eye" class="fa-solid fa-eye-slash"></i></label>
+                    </div>
+                </div>
+
+                <div class="checking-password-input">
+                    <label for="password-second-entry">Confirm your password</label>
+                    <div class="password-readable">
+                        <input id="password-second-entry" type="password" placeholder="YourPassword">
+                        <input type="checkbox" id="second-show" tabindex="-1">
+                        <label for="second-show"><i id="second-eye" class="fa-solid fa-eye-slash"></i></label>
+                    </div>
+                </div>
+
+                <button id="create-button" type="submit">Create Account</button>
+            </form>
+
+        </div>
+        <script src="../js/register.js"></script>
+    </body>
+</html>

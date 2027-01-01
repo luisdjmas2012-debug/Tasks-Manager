@@ -1,0 +1,21 @@
+:root {
+    --main: #050506;
+    --inputs: #111214;
+    --borders: #2B2D31;
+    --main_text: #ECE6DB;
+    --secondary_text: #A39C90;
+    --buttons: #AECBE2;
+    --buttons_text: #0D1A24;
+
+    --window: #0A0B0D;
+    --placeholder: #8A8479;
+    --borders_hover: #4A4E55;
+    --buttons_hover: #C8DDEE;
+    --buttons_active: #8FB2CD;
+    --focus_ring: rgba(174, 203, 226, 0.25);
+
+    --danger: #7E2A2E;
+    --danger_hover: #983A3E;
+    --danger_active: #652024;
+    --danger_text: #F5E3DD;
+}

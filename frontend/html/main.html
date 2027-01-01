@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tasks manager</title>
+        <link rel="stylesheet" href="../css/main_stylesheet.css">
+        <link rel="stylesheet" href="../css/colors.css">
+        <link rel="stylesheet" href="../css/fonts.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    </head>
+
+    <body>
+        
+        <header>
+            <h1>Tasks Manager</h1>
+            <p>Organize your tasks in a new way.</p>
+            <button id="logout" type="button">Log out <i class="fa-solid fa-backward"></i></button>
+            <hr>
+        </header>
+        
+        <main>
+
+            <section class="Operations">
+                <h2>Operations</h2>
+
+                <div class="operation">
+                    <button id="show">Show your current tasks</button>
+                    <p>See, modify or delete an existing task.</p>
+                </div>
+
+                <div class="operation">
+                    <button id="add">Add a new task</button>
+                    <p>Create a new task and assign it to a project.</p>
+                </div>
+
+                <div class="operation">
+                    <button id="projects">Projects</button>
+                    <p>Go to the projects page.</p>
+                </div>
+
+            </section>
+
+            <section class="numbers">
+
+                <h2>Percentages</h2>
+                
+                <div class="percentages"> <!-- Pairs number-percentage -->
+                    <h3>Tasks</h3>
+                    <p>Number of tasks done: <span id="done-tasks"></span></p>
+                    <p>Number of tasks pending: <span id="pending-tasks"></span></p>
+                    <p>Number of tasks: <span id="total-tasks"></span></p>
+                </div>
+
+                <div class="percentages">
+                    <h3>Projects</h3>
+                    <p>Number of finished projects: <span id="finished-projects"></span></p>
+                    <p>Number of on-going projects: <span id="ongoing-projects"></span></p>
+                    <p>Number of projects: <span id="total-projects"></span></p>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <hr>
+            <p>A project for Github.</p>
+            <a href="https://github.com/luisdjmas2012-debug/Tasks-Manager">About this project.</a>
+            <a href="https://github.com/luisdjmas2012-debug">About me</a>
+        </footer>
+
+        <script src="../js/main.js"></script>
+    </body>
+</html>

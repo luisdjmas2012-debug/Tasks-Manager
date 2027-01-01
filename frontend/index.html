@@ -1,0 +1,52 @@
+<!-- Log in page -->
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tasks Manager</title>
+        <link rel="stylesheet" href="css/login_stylesheet.css">
+        <link rel="stylesheet" href="css/fonts.css">
+        <link rel="stylesheet" href="css/colors.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    </head>
+
+    <body>
+
+        <div class="login-window">
+            
+            <div class="login-register-buttons">
+                <a id="actual-page" href="index.html">Log In</a>
+                <a href="html/register.html">Register</a>
+            </div>
+
+            <h1>Welcome Back, Please Sign In!</h1>
+
+            <form id="login-form">
+                <div class="email-input">
+                    <label for="email-entry">Email</label>
+                    <input id="email-entry" type="text" placeholder="your_email@example.com">
+                </div>
+
+                <div class="password-input">
+                    <label for="password-entry">Password</label>
+                    <div class="password-readable">
+                        <input id="password-entry" type="password" placeholder="YourPassword">
+                        <input type="checkbox" id="show" tabindex="-1">
+                        <label for="show"><i id="eye" class="fa-solid fa-eye-slash"></i></label>
+                    </div>
+                </div>
+
+                <button id="signin-button" type="submit">Sign In</button>
+            </form>
+            <button id="password-forgotten" type="button">I forgot my password</button>
+
+        </div>
+
+        <script src="js/login.js"></script>
+
+    </body>
+
+</html>

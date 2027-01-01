@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tasks Manager</title>
+        <link rel="stylesheet" href="../css/modify_stylesheet.css">
+        <link rel="stylesheet" href="../css/colors.css">
+        <link rel="stylesheet" href="../css/fonts.css">
+    </head>
+
+    <body>
+
+        <header>
+            <h1>Modify Task</h1>
+            <p>Here, you're able to modify a task's characteristics</p>
+        </header>
+
+        <main>
+            <form id="modify-form">
+                <div class="characteristics">
+                
+                    <div class="name">
+                        <label for="name-entry">Name</label>
+                        <input type="text" id="name-entry" required>
+                    </div>
+
+                    <div class="description">
+                        <label for="description-entry">Description</label>
+                        <input type="text" id="description-entry">
+                    </div>
+
+                    <div class="due-date">
+                        <label for="due-date-entry">Due date</label>
+                        <input type="date" id="due-date-entry">
+                    </div>
+
+                    <div class="importance">
+                        <label for="importance-entry">Importance (0 to 10)</label>
+                        <input type="number" id="importance-entry" min="0" max="10" required>
+                    </div>
+
+                    <div class="status">
+                        <label for="status-entry">Status</label>
+                        <select id="status-entry">
+                            <option value="pending">Pending</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </div>
+
+                    <div class="project">
+                        <label for="project-entry">Project</label>
+                        <select id="project-entry">
+                            <option value="">No project</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" id="save">Save</button>
+                    <button type="button" id="cancel">Go back</button> 
+                </div>
+            </form>
+        </main>
+        <script src="../js/modify.js"></script>
+    </body>
+</html>

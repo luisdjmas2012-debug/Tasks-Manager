@@ -1,0 +1,250 @@
+/* Show tasks page */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    color-scheme: dark;
+}
+
+body {
+    min-height: 100vh;
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    background-color: var(--main);
+    color: var(--main_text);
+    font-family: "Roboto", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* ---------- Header ---------- */
+
+header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 1.25rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--borders);
+}
+
+#go-back {
+    grid-row: 1 / 3;
+    width: 3rem;
+    height: 3rem;
+    background: none;
+    border: 1px solid var(--borders);
+    border-radius: 8px;
+    color: var(--secondary_text);
+    transition: color 0.2s, border-color 0.2s;
+}
+
+#go-back:hover {
+    border-color: var(--borders_hover);
+    color: var(--buttons);
+}
+
+h1 {
+    font-family: "MetalMania", serif;
+    font-size: 2.75rem;
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+header p {
+    color: var(--secondary_text);
+}
+
+/* ---------- List ---------- */
+
+#tasks,
+.tasks {
+    display: grid;
+    gap: 1rem;
+}
+
+/* "There are no tasks yet." */
+h2 {
+    padding: 3rem 1.5rem;
+    border: 1px dashed var(--borders);
+    border-radius: 12px;
+    color: var(--secondary_text);
+    font-size: 1.2rem;
+    font-weight: 400;
+    text-align: center;
+}
+
+/* ---------- One task: .info holds .task and the two buttons ---------- */
+
+.info {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: start;
+    gap: 0.6rem;
+    padding: 1.25rem 1.5rem;
+    background-color: var(--window);
+    border: 1px solid var(--borders);
+    border-radius: 12px;
+}
+
+.task {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1.5rem;
+    min-width: 0;
+    padding-right: 1rem;
+    overflow-wrap: anywhere;
+}
+
+h3,
+.description {
+    width: 100%;
+}
+
+h3 {
+    font-size: 1.3rem;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.description {
+    margin-bottom: 0.4rem;
+    color: var(--secondary_text);
+}
+
+/* The labels come from here, so the JS only writes the value */
+.due_date::before,
+.importance::before,
+.project::before {
+    color: var(--secondary_text);
+}
+
+.due_date::before {
+    content: "Due: ";
+}
+
+.importance::before {
+    content: "Importance: ";
+}
+
+.importance::after {
+    content: "/10";
+}
+
+.project::before {
+    content: "Project: ";
+}
+
+.done,
+.pending {
+    padding: 0.1rem 0.7rem;
+    border: 1px solid var(--borders_hover);
+    border-radius: 6px;
+    color: var(--secondary_text);
+}
+
+.done {
+    border-color: var(--buttons);
+    color: var(--buttons);
+}
+
+/* ---------- Modify / Delete ---------- */
+
+.info > button {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+[id^="Modify"] {
+    background: none;
+    color: var(--secondary_text);
+}
+
+.info > [id^="Modify"] {
+    border-color: var(--borders);
+}
+
+.info > [id^="Modify"]:hover {
+    border-color: var(--borders_hover);
+    color: var(--buttons);
+}
+
+[id^="Delete"] {
+    background-color: var(--danger);
+    color: var(--danger_text);
+}
+
+[id^="Delete"]:hover {
+    background-color: var(--danger_hover);
+}
+
+[id^="Delete"]:active {
+    background-color: var(--danger_active);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* ---------- Keyboard focus ---------- */
+
+button:focus-visible {
+    outline: 2px solid var(--buttons);
+    outline-offset: 2px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 560px) {
+    body {
+        padding: 1.25rem 1rem;
+    }
+
+    header {
+        margin-bottom: 1.25rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    /* The buttons go below the task */
+    .info {
+        grid-template-columns: 1fr 1fr;
+        padding: 1.25rem;
+    }
+
+    .task {
+        grid-column: 1 / -1;
+        margin-bottom: 0.5rem;
+        padding-right: 0;
+    }
+
+    .info > button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

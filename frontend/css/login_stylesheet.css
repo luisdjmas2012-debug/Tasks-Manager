@@ -1,0 +1,289 @@
+/* Log in page */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    color-scheme: dark;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background-color: var(--main);
+    color: var(--main_text);
+    font-family: "Roboto", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* ---------- Window ---------- */
+
+.login-window {
+    width: 100%;
+    max-width: 26rem;
+    padding: 1rem 2rem 2rem;
+    background-color: var(--window);
+    border: 1px solid var(--borders);
+    border-radius: 12px;
+}
+
+/* ---------- Log In / Register tabs ---------- */
+
+.login-register-buttons {
+    display: flex;
+    border-bottom: 1px solid var(--borders);
+}
+
+.login-register-buttons a {
+    position: relative;
+    flex: 1;
+    padding: 0.75rem;
+    border-radius: 6px 6px 0 0;
+    color: var(--secondary_text);
+    text-align: center;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.login-register-buttons a:hover {
+    color: var(--main_text);
+}
+
+/* The current page: underlined, and it doesn't look clickable */
+#actual-page {
+    color: var(--main_text);
+    cursor: default;
+}
+
+#actual-page::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: var(--buttons);
+}
+
+/* ---------- Title ---------- */
+
+h1 {
+    margin: 2rem 0;
+    font-family: "MetalMania", serif;
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+}
+
+/* ---------- Fields ---------- */
+
+.email-input,
+.password-input {
+    margin-bottom: 1.25rem;
+}
+
+.email-input > label,
+.password-input > label {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--secondary_text);
+}
+
+#email-entry,
+#password-entry {
+    width: 100%;
+    height: 3rem;
+    padding: 0 1rem;
+    background-color: var(--inputs);
+    border: 1px solid var(--borders);
+    border-radius: 8px;
+    color: var(--main_text);
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#email-entry::placeholder,
+#password-entry::placeholder {
+    color: var(--placeholder);
+    opacity: 1;
+}
+
+#email-entry:hover,
+#password-entry:hover {
+    border-color: var(--borders_hover);
+}
+
+#email-entry:focus,
+#password-entry:focus {
+    outline: none;
+    border-color: var(--buttons);
+    box-shadow: 0 0 0 3px var(--focus_ring);
+}
+
+/* ---------- Show / hide password ---------- */
+
+.password-readable {
+    position: relative;
+}
+
+/* Leaves room for the eye icon */
+#password-entry {
+    padding-right: 3rem;
+}
+
+/* Hides the browser's own eye icon (Edge) */
+#password-entry::-ms-reveal {
+    display: none;
+}
+
+/* Hidden from view, but still reachable with the keyboard */
+#show {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 3rem;
+    height: 3rem;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.password-readable label {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 3rem;
+    height: 3rem;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    color: var(--secondary_text);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.password-readable label:hover,
+#show:checked + label {
+    color: var(--buttons);
+}
+
+/* ---------- Sign In button ---------- */
+
+#signin-button {
+    width: 100%;
+    height: 3rem;
+    margin-top: 0.75rem;
+    background-color: var(--buttons);
+    border: none;
+    border-radius: 8px;
+    color: var(--buttons_text);
+    font: inherit;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#signin-button:hover {
+    background-color: var(--buttons_hover);
+}
+
+#signin-button:active {
+    background-color: var(--buttons_active);
+}
+
+/* While waiting for the server */
+#signin-button:disabled {
+    background-color: var(--buttons_active);
+    cursor: wait;
+}
+
+#signin-button:disabled::before {
+    content: "";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-right: 0.6em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    vertical-align: -0.15em;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- Forgotten password button ---------- */
+
+/* Looks like a link, so it doesn't compete with Sign In */
+#password-forgotten {
+    display: block;
+    margin: 1rem auto 0;
+    padding: 0.25rem 0.5rem;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: var(--secondary_text);
+    font: inherit;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+#password-forgotten:hover {
+    color: var(--buttons);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+/* ---------- Keyboard focus ---------- */
+
+.login-register-buttons a:focus-visible,
+#show:focus-visible + label,
+#signin-button:focus-visible,
+#password-forgotten:focus-visible {
+    outline: 2px solid var(--buttons);
+    outline-offset: 2px;
+}
+
+#show:focus-visible + label {
+    outline-offset: -6px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 480px) {
+    body {
+        padding: 1rem;
+    }
+
+    .login-window {
+        padding: 0.5rem 1.25rem 1.5rem;
+    }
+
+    h1 {
+        margin: 1.5rem 0;
+        font-size: 1.9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+
+    #signin-button:disabled::before {
+        animation: none;
+    }
+}

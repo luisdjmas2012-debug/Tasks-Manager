@@ -1,0 +1,260 @@
+/* Main page */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    color-scheme: dark;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    background-color: var(--main);
+    color: var(--main_text);
+    font-family: "Roboto", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--borders);
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* ---------- Header ---------- */
+
+header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 1.5rem;
+}
+
+h1 {
+    font-family: "MetalMania", serif;
+    font-size: 2.75rem;
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+header p {
+    grid-column: 1;
+    color: var(--secondary_text);
+}
+
+#logout {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    padding: 0.6rem 1rem;
+    background-color: var(--danger);
+    border: none;
+    border-radius: 8px;
+    color: var(--danger_text);
+    transition: background-color 0.2s;
+}
+
+#logout i {
+    margin-left: 0.4rem;
+}
+
+#logout:hover {
+    background-color: var(--danger_hover);
+}
+
+#logout:active {
+    background-color: var(--danger_active);
+}
+
+header hr {
+    grid-column: 1 / -1;
+    margin-top: 1.5rem;
+}
+
+/* ---------- Sections ---------- */
+
+main {
+    flex: 1;
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+}
+
+section {
+    padding: 1.5rem;
+    background-color: var(--window);
+    border: 1px solid var(--borders);
+    border-radius: 12px;
+}
+
+h2 {
+    margin-bottom: 1.25rem;
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+/* ---------- Operations ---------- */
+
+.Operations {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 1.5rem;
+}
+
+.Operations h2 {
+    grid-column: 1 / -1;
+}
+
+.operation button {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--buttons);
+    border: none;
+    border-radius: 8px;
+    color: var(--buttons_text);
+    font-size: 1.1rem;
+    transition: background-color 0.2s;
+}
+
+.operation button:hover {
+    background-color: var(--buttons_hover);
+}
+
+.operation button:active {
+    background-color: var(--buttons_active);
+}
+
+.operation p {
+    margin-top: 0.6rem;
+    color: var(--secondary_text);
+}
+
+/* ---------- Percentages ---------- */
+
+.numbers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 2rem;
+}
+
+.numbers h2 {
+    grid-column: 1 / -1;
+}
+
+h3 {
+    padding-bottom: 0.5rem;
+    color: var(--buttons);
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+/* One row per number. A <span> inside goes to the right side */
+.percentages > :not(h3) {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--borders);
+    color: var(--secondary_text);
+}
+
+.percentages span {
+    color: var(--main_text);
+    white-space: nowrap;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    color: var(--secondary_text);
+}
+
+footer hr {
+    width: 100%;
+    margin-bottom: 0.75rem;
+}
+
+footer p {
+    margin-right: auto;
+}
+
+footer a {
+    border-radius: 4px;
+    color: var(--secondary_text);
+    text-underline-offset: 0.25em;
+    transition: color 0.2s;
+}
+
+footer a:hover {
+    color: var(--buttons);
+}
+
+/* ---------- Keyboard focus ---------- */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--buttons);
+    outline-offset: 2px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+    body {
+        gap: 1.25rem;
+        padding: 1.25rem 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    main {
+        gap: 1rem;
+    }
+
+    section {
+        padding: 1.25rem;
+    }
+
+    .Operations,
+    .numbers {
+        grid-template-columns: 1fr;
+        row-gap: 1.25rem;
+    }
+
+    .Operations h2,
+    .numbers h2 {
+        margin-bottom: 0;
+    }
+
+    footer p {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

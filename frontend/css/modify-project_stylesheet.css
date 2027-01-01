@@ -1,0 +1,204 @@
+/* Modify project page */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    color-scheme: dark;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    align-content: center;
+    gap: 1.5rem;
+    max-width: 37rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    background-color: var(--main);
+    color: var(--main_text);
+    font-family: "Roboto", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* ---------- Header ---------- */
+
+header {
+    text-align: center;
+}
+
+h1 {
+    font-family: "MetalMania", serif;
+    font-size: 2.75rem;
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+header p {
+    color: var(--secondary_text);
+}
+
+/* ---------- Window ---------- */
+
+main {
+    min-width: 0;
+    padding: 2rem;
+    background-color: var(--window);
+    border: 1px solid var(--borders);
+    border-radius: 12px;
+}
+
+/* ---------- Fields ---------- */
+
+.characteristics {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.characteristics label {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--secondary_text);
+}
+
+.characteristics input,
+.characteristics select,
+.characteristics textarea {
+    display: block;
+    width: 100%;
+    height: 3rem;
+    padding: 0 1rem;
+    background-color: var(--inputs);
+    border: 1px solid var(--borders);
+    border-radius: 8px;
+    color: var(--main_text);
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.characteristics textarea {
+    height: auto;
+    min-height: 6rem;
+    padding: 0.7rem 1rem;
+    resize: vertical;
+}
+
+.characteristics :is(input, select, textarea)::placeholder {
+    color: var(--placeholder);
+    opacity: 1;
+}
+
+.characteristics :is(input, select, textarea):hover {
+    border-color: var(--borders_hover);
+}
+
+.characteristics :is(input, select, textarea):focus {
+    outline: none;
+    border-color: var(--buttons);
+    box-shadow: 0 0 0 3px var(--focus_ring);
+}
+
+/* ---------- Buttons ---------- */
+
+.buttons {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.buttons button {
+    height: 3rem;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+#save {
+    background-color: var(--buttons);
+    border: none;
+    color: var(--buttons_text);
+}
+
+#save:hover {
+    background-color: var(--buttons_hover);
+}
+
+#save:active {
+    background-color: var(--buttons_active);
+}
+
+#cancel {
+    background: none;
+    border: 1px solid var(--borders);
+    color: var(--secondary_text);
+}
+
+#cancel:hover {
+    border-color: var(--borders_hover);
+    color: var(--main_text);
+}
+
+.buttons button:focus-visible {
+    outline: 2px solid var(--buttons);
+    outline-offset: 2px;
+}
+
+/* While waiting for the server */
+#save:disabled {
+    background-color: var(--buttons_active);
+    cursor: wait;
+}
+
+#save:disabled::before {
+    content: "";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-right: 0.6em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    vertical-align: -0.15em;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 480px) {
+    body {
+        padding: 1.25rem 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    main {
+        padding: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+
+    #save:disabled::before {
+        animation: none;
+    }
+}

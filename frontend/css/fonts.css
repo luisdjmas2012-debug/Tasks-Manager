@@ -1,0 +1,11 @@
+@font-face {
+    font-family: "Roboto";
+    src: url(../fonts/RobotoCondensed-Medium.ttf) format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "MetalMania";
+    src: url(../fonts/MetalMania-Regular.ttf) format("truetype");
+}

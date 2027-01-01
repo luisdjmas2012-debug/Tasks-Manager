@@ -1,0 +1,3 @@
+node_modules/
+backend/email_data.env
+backend/data/
